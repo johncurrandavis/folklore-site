@@ -81,7 +81,7 @@
 
       <div class="ratio ratio-21x9">
         <img src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Causeway-code_poet-4.jpg"
-            class="d-block w-100 carousel-img crop-top" alt="Giant's Causeway">
+            class="d-block w-100 carousel-img crop-top" alt="The Giant's Causeway">
       </div>
 
         <div class="carousel-caption d-none d-md-block">
@@ -219,36 +219,68 @@
   </div>
 </div>
 
-<!-- Contact Form -->
+
+<!-- contact form -->
+
 <div class="container my-5" id="contact">
-  <h2 class="text-center mb-4">Contact Us</h2>
+
+  <h2 class="text-center mb-4">Get in touch!</h2>
+
+  <!-- browsers normaly do their own built-in validation
+  (showing little tooltips, etc.)
+  novalidate disables this default behavior, so that
+  Bootstrap’s styling + JavaScript can handle validation instead -->
+
+  <!-- needs-validation is a Bootstrap marker class
+  Bootstrap’s validation script looks for this class
+  to know which forms should be styled/validated -->
+
   <form class="row g-3 needs-validation" novalidate>
+
+    <!-- required: native HTML5 validation feature, tells the browser
+    (and the checkValidity() method in JS) that this field cannot be empty
+    if the field type has a format (type="email"), the browser also checks
+    the format -->
+
+    <!-- invalid-feedback: elements hidden by default
+    - when the form gets was-validated, if the field is invalid,
+    Bootstrap reveals this block
+    (.valid-feedback can also be added for positive messages) -->
+
     <div class="col-md-6">
       <label for="name" class="form-label">Name</label>
       <input type="text" class="form-control" id="name" required>
       <div class="invalid-feedback">Please enter your name.</div>
     </div>
+
     <div class="col-md-6">
       <label for="email" class="form-label">Email</label>
       <input type="email" class="form-control" id="email" required>
       <div class="invalid-feedback">Please enter a valid email.</div>
     </div>
+
     <div class="col-12">
       <label for="message" class="form-label">Message</label>
       <textarea class="form-control" id="message" rows="4" required></textarea>
       <div class="invalid-feedback">Please enter your message.</div>
     </div>
+
     <div class="col-12">
       <button class="btn btn-success" type="submit">Send</button>
     </div>
+
   </form>
+
 </div>
+
 
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+
 <!-- Lightbox Script -->
 <script>
+
   const lightboxModal = document.getElementById('lightboxModal');
   lightboxModal.addEventListener('show.bs.modal', function (event) {
     const link = event.relatedTarget;
@@ -256,21 +288,40 @@
     document.getElementById('lightboxImage').src = imgSrc;
   });
 
-  // Bootstrap form validation
+
+  // bootstrap form validation
   (function () {
+
     'use strict';
+
+    /* select all forms marked with needs-validation */
     const forms = document.querySelectorAll('.needs-validation');
-    Array.from(forms).forEach(form => {
-      form.addEventListener('submit', event => {
-        if (!form.checkValidity()) {
-          event.preventDefault();
-          event.stopPropagation();
+
+    Array.from(forms).forEach(form => {  /* for each form */
+
+      form.addEventListener('submit', event => {  /* on submit... */
+
+        if (!form.checkValidity()) {  /* call built-in form.checkValidity() */
+          /* returns true if all required fields are valid
+          returns false if something is missing/invalid
+          if not valid: */
+          event.preventDefault();  /* stops the form from actually submitting */
+          event.stopPropagation();  /* prevents the event bubbling up further */
         }
+
+        /* fields that are valid get a green border (is-valid)
+        fields that are invalid get a red border (is-invalid)
+        and show .invalid-feedback */
         form.classList.add('was-validated');
+
       }, false);
+
     });
+
   })();
+
 </script>
 
 </body>
+
 </html>
