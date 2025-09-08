@@ -334,6 +334,8 @@
 </div>
 
 
+
+
 <!-- contact form -->
 
 <div class="container my-5" id="contact">
@@ -347,7 +349,7 @@
   <!-- needs-validation is a Bootstrap marker class - Bootstrap’s validation script
   looks for this class to know which forms should be styled/validated -->
 
-  <form class="row g-3 needs-validation" novalidate>
+<form class="row g-3 needs-validation" novalidate>
 
     <!-- required: native HTML5 validation feature, tells the browser
     (and the checkValidity() method in JS) that this field cannot be empty
@@ -359,29 +361,30 @@
     Bootstrap reveals this block
     (.valid-feedback can also be added for positive messages) -->
 
-    <div class="col-md-6">
-      <label for="name" class="form-label">Name</label>
-      <input type="text" class="form-control" id="name" required>
-      <div class="invalid-feedback">Please enter your name.</div>
-    </div>
+  <div class="col-md-6">
+    <label for="name" class="form-label">Name</label>
+    <input type="text" class="form-control" id="name" name="user_name" required>
+    <div class="invalid-feedback">Please enter your name.</div>
+  </div>
 
-    <div class="col-md-6">
-      <label for="email" class="form-label">Email</label>
-      <input type="email" class="form-control" id="email" required>
-      <div class="invalid-feedback">Please enter a valid email.</div>
-    </div>
+  <div class="col-md-6">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" class="form-control" id="email" name="user_email" required>
+    <div class="invalid-feedback">Please enter a valid email.</div>
+  </div>
 
-    <div class="col-12">
-      <label for="message" class="form-label">Message</label>
-      <textarea class="form-control" id="message" rows="4" required></textarea>
-      <div class="invalid-feedback">Please enter your message.</div>
-    </div>
+  <div class="col-12">
+    <label for="message" class="form-label">Message</label>
+    <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+    <div class="invalid-feedback">Please enter your message.</div>
+  </div>
 
-    <div class="col-12">
-      <button class="btn btn-success" type="submit">Send</button>
-    </div>
+  <div class="col-12">
+    <button class="btn btn-success" type="submit">Send</button>
+  </div>
+</form>
 
-  </form>
+
 
 </div>
 
