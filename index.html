@@ -392,19 +392,7 @@
 <!-- animate on scroll -->
 <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-<script>
-  (function() {
-    emailjs.init("y6uXSZjWoH6wQARJA"); // from emailjs dashboard
-  })();
 
-  document.getElementById('contact-form').addEventListener('submit', function(event) {
-    event.preventDefault();
-    emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', this)
-      .then(() => alert('Message sent!'))
-      .catch(err => alert('Error: ' + JSON.stringify(err)));
-  });
-</script>
 
 
 <!-- Lightbox Script -->
