@@ -10,105 +10,224 @@
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+  <!-- AOS (animate on scroll) -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
 
 <style>
 
-  /* general carousel image style */
-  .carousel-img {
-    object-fit: cover;
-    width: 100%;
-    height: 100%;
-  }
+    /* general carousel image style */
+    .carousel-img {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
 
-  /* vertical crop positioning */
-  .crop-top {
-    object-position: top;      /* show top part of image */
-  }
-  .crop-center {
-    object-position: center;   /* default */
-  }
-  .crop-bottom {
-    object-position: bottom;   /* show bottom part of image */
-  }
-  
-  /* finer vertical adjustments */
-  .crop-20 { object-position: 50% 20%; }  /* show mostly the top */
-  .crop-40 { object-position: 50% 40%; }  /* shift slightly down */
-  .crop-60 { object-position: 50% 60%; }  /* show more of the bottom */
-  .crop-80 { object-position: 50% 80%; }  /* almost bottom aligned */
+    /* vertical crop positioning */
+    .crop-top {
+      object-position: top;      /* show top part of image */
+    }
+    .crop-center {
+      object-position: center;   /* default */
+    }
+    .crop-bottom {
+      object-position: bottom;   /* show bottom part of image */
+    }
 
-</style>
+    /* finer vertical adjustments */
+    .crop-20 { object-position: 50% 20%; }  /* show mostly the top */
+    .crop-40 { object-position: 50% 40%; }  /* shift slightly down */
+    .crop-60 { object-position: 50% 60%; }  /* show more of the bottom */
+    .crop-80 { object-position: 50% 80%; }  /* almost bottom aligned */
 
+  </style>
+
+  <link rel="stylesheet" href="./style.css" />
 
 </head>
 
 <body>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <!-- navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">Folklore</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
+    <div class="container-fluid">
+
+      <a class="navbar-brand" href="#">Folklore</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+  </nav>
+
+
+  <header class="w-100">
+
+    <div class="container d-flex flex-column align-items-center p-3">
+
+      <h1 class="display-4 m-4">Folklore Map of Great Britain and Ireland</h1>
+      <p class="lead text-center">Explore the rich tapestry of myths, legends, and folklore from across Great Britain and Ireland. Discover stories of ancient heroes, mythical creatures, and enchanted places that have been passed down through generations.</p>
+
+      <a href="./map.html" class="btn btn-primary btn-md">Folklore map</a>
+      <!--  <a href="./reverse_geocode_map.html" class="btn btn-md">Reverse geocode map</a>  -->
+
+    </div>
+
+  </header>
+
+
+  <!-- carousel -->
+
+  <div id="folkloreCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+
+        <div class="ratio ratio-21x9">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/1280px-Stonehenge2007_07_30.jpg" 
+              class="d-block w-100 carousel-img crop-60" alt="Stonehenge">
+        </div>
+
+          <div class="carousel-caption d-none d-md-block">
+          <h5>Stonehenge</h5>
+          <p>Ancient site shrouded in legend and mystery.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+
+        <div class="ratio ratio-21x9">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Causeway-code_poet-4.jpg"
+              class="d-block w-100 carousel-img crop-top" alt="The Giant's Causeway">
+        </div>
+
+          <div class="carousel-caption d-none d-md-block">
+          <h5>Giant's Causeway</h5>
+          <p>Legend of Finn McCool shaping the land.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+
+        <div class="ratio ratio-21x9">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/LochNessUrquhart.jpg"
+              class="d-block w-100 carousel-img crop-bottom" alt="Loch Ness">
+        </div>
+
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Loch Ness</h5>
+          <p>The mystery of Nessie, the water-dwelling monster.</p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#folkloreCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
     </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
-        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-      </ul>
-    </div>
+    <button class="carousel-control-next" type="button" data-bs-target="#folkloreCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
   </div>
-</nav>
 
-<!-- Carousel -->
-<div id="folkloreCarousel" class="carousel slide" data-bs-ride="carousel">
-  <div class="carousel-inner">
-    <div class="carousel-item active">
+  <!-- featured stories -->
 
-      <div class="ratio ratio-21x9">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/1280px-Stonehenge2007_07_30.jpg" 
-            class="d-block w-100 carousel-img crop-60" alt="Stonehenge">
-      </div>
+  <section id="featured_stories" class="py-5">
 
-        <div class="carousel-caption d-none d-md-block">
-        <h5>Stonehenge</h5>
-        <p>Ancient site shrouded in legend and mystery.</p>
-      </div>
-    </div>
-    <div class="carousel-item">
+    <div class="container text-center">
 
-      <div class="ratio ratio-21x9">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Causeway-code_poet-4.jpg"
-            class="d-block w-100 carousel-img crop-top" alt="The Giant's Causeway">
-      </div>
+      <h2 class="display-3 mb-5">Featured stories</h2>
 
-        <div class="carousel-caption d-none d-md-block">
-        <h5>Giant's Causeway</h5>
-        <p>Legend of Finn McCool shaping the land.</p>
-      </div>
-    </div>
-    <div class="carousel-item">
+      <div class="row g-4 mb-5">
 
-      <div class="ratio ratio-21x9">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/LochNessUrquhart.jpg"
-            class="d-block w-100 carousel-img crop-bottom" alt="Loch Ness">
-      </div>
+        <div class="col-md-4" data-aos="fade-up">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title display-6">The Loch Ness Monster</h5>
+              <p class="card-text">Nessie is a creature in Scottish folklore
+                  said to inhabit Loch Ness in the Scottish Highlands. Often
+                  described as large and long-necked, the first modern sighting
+                  was in 1933. Some believe it to be a surviving plesiosaur
+                  from the Jurassic period.</p>
+            </div>
+          </div>
+        </div>
 
-      <div class="carousel-caption d-none d-md-block">
-        <h5>Loch Ness</h5>
-        <p>The mystery of Nessie, the water-dwelling monster.</p>
-      </div>
-    </div>
-  </div>
-  <button class="carousel-control-prev" type="button" data-bs-target="#folkloreCarousel" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon"></span>
-  </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#folkloreCarousel" data-bs-slide="next">
-    <span class="carousel-control-next-icon"></span>
-  </button>
-</div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title display-6">The Mermaid of Zennor</h5>
+              <p class="card-text">A mermaid legend from Cornwall tells of
+                  a beautiful singer who lured a local man, Mathey Trewella,
+                  to live with her beneath the waves. A carved bench end in
+                  Zennor church is said to depict the mermaid.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title display-6">The Brown Lady of Raynham Hall</h5>
+              <p class="card-text">One of England's most famous ghosts, said
+                  to be the spirit of Lady Dorothy Walpole who died in 1726.
+                  The most famous photograph was taken in 1936 showing a ghostly
+                  figure descending the staircase.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>  <!-- end row -->
+
+      <div class="row g-4">
+
+        <div class="col-md-4" data-aos="fade-up">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title display-6">The Fairy Flag of Dunvegan</h5>
+              <p class="card-text">A sacred relic of the MacLeod clan kept
+                  at Dunvegan Castle on the Isle of Skye. Legend says it was
+                  given to the clan by fairies and when unfurled in battle,
+                  will bring victory but can only be used three times.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title display-6">The Pendle Witches</h5>
+              <p class="card-text">Twelve people from Pendle were accused of witchcraft
+                  in 1612, with ten being hanged. The most famous was Old Demdike who
+                  was said to have made a clay figure to curse her enemies. The trials
+                  were among the most famous in English history.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title display-6">King Arthur's Tomb</h5>
+              <p class="card-text">Glastonbury Abbey is claimed to be the burial place of
+                  King Arthur and Queen Guinevere. In 1191, monks claimed to have found
+                  their remains along with a lead cross bearing an inscription. The site
+                  has for centuries been associated with Arthurian legend.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>  <!-- end row -->
+
+    </div>  <!-- end container -->
+
+  </section>
+
 
 <!-- Folklore Cards with Modals -->
 <div class="container my-5">
@@ -226,14 +345,12 @@
 
   <h2 class="text-center mb-4">Get in touch!</h2>
 
-  <!-- browsers normaly do their own built-in validation
-  (showing little tooltips, etc.)
-  novalidate disables this default behavior, so that
-  Bootstrap’s styling + JavaScript can handle validation instead -->
+  <!-- browsers normaly do their own built-in validation (showing tooltips, etc.)
+  novalidate disables this default behavior, so that Bootstrap’s styling + JavaScript
+  can handle validation instead -->
 
-  <!-- needs-validation is a Bootstrap marker class
-  Bootstrap’s validation script looks for this class
-  to know which forms should be styled/validated -->
+  <!-- needs-validation is a Bootstrap marker class - Bootstrap’s validation script
+  looks for this class to know which forms should be styled/validated -->
 
   <form class="row g-3 needs-validation" novalidate>
 
@@ -277,6 +394,9 @@
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+<!-- Animate on scroll -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
 
 <!-- Lightbox Script -->
 <script>
@@ -319,6 +439,9 @@
     });
 
   })();
+
+
+  AOS.init();
 
 </script>
 
