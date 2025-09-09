@@ -334,22 +334,21 @@
 </div>
 
 
-
-
 <!-- contact form -->
 
 <div class="container my-5" id="contact">
 
   <h2 class="display-4 text-center mb-4">Get in touch!</h2>
 
-  <!-- browsers normaly do their own built-in validation (showing tooltips, etc.)
-  novalidate disables this default behavior, so that Bootstrap’s styling + JavaScript
-  can handle validation instead -->
+  <!-- novalidate disables the browser's default validation (tooltips, etc.)
+  so that Bootstrap and JavaScript can handle validation instead -->
 
   <!-- needs-validation is a Bootstrap marker class - Bootstrap’s validation script
-  looks for this class to know which forms should be styled/validated -->
+  looks for this to know which forms should be styled/validated -->
 
-<form class="row g-3 needs-validation" novalidate>
+  <!-- the form id is for emailjs -->
+
+  <form id="contact-form" class="row g-3 needs-validation" novalidate>
 
     <!-- required: native HTML5 validation feature, tells the browser
     (and the checkValidity() method in JS) that this field cannot be empty
@@ -361,28 +360,29 @@
     Bootstrap reveals this block
     (.valid-feedback can also be added for positive messages) -->
 
-  <div class="col-md-6">
-    <label for="name" class="form-label">Name</label>
-    <input type="text" class="form-control" id="name" name="user_name" required>
-    <div class="invalid-feedback">Please enter your name.</div>
-  </div>
+    <div class="col-md-6">
+      <label for="name" class="form-label">Name</label>
+      <input type="text" class="form-control" id="name" name="name" required>
+      <div class="invalid-feedback">Please enter your name.</div>
+    </div>
 
-  <div class="col-md-6">
-    <label for="email" class="form-label">Email</label>
-    <input type="email" class="form-control" id="email" name="user_email" required>
-    <div class="invalid-feedback">Please enter a valid email.</div>
-  </div>
+    <div class="col-md-6">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="email" name="email" required>
+      <div class="invalid-feedback">Please enter a valid email.</div>
+    </div>
 
-  <div class="col-12">
-    <label for="message" class="form-label">Message</label>
-    <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
-    <div class="invalid-feedback">Please enter your message.</div>
-  </div>
+    <div class="col-12">
+      <label for="message" class="form-label">Message</label>
+      <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+      <div class="invalid-feedback">Please enter your message.</div>
+    </div>
 
-  <div class="col-12">
-    <button class="btn btn-success" type="submit">Send</button>
-  </div>
-</form>
+    <div class="col-12">
+      <button class="btn btn-success" type="submit">Send</button>
+    </div>
+
+  </form>
 
 
 
@@ -411,45 +411,91 @@
 </script>
 
 
-<!-- Bootstrap Validation + EmailJS -->
-<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<!-- bootstrap form validation-->
 <script>
+
   (function () {
+
     'use strict';
 
-    emailjs.init("y6uXSZjWoH6wQARJA"); // 👈 replace with your EmailJS public key
-
+    /* select all forms marked with needs-validation */
     const forms = document.querySelectorAll('.needs-validation');
 
-    Array.from(forms).forEach(form => {
-      form.addEventListener('submit', event => {
-        event.preventDefault(); // always prevent default submit
+    Array.from(forms).forEach(form => {  /* for each form */
 
-        if (!form.checkValidity()) {
-          event.stopPropagation(); // just show bootstrap validation
-        } else {
-          // ✅ All fields valid → send email
-          emailjs.sendForm('service_gd6joq7', 'template_2jl7gh7', form)
-            .then(() => {
-              alert('Message sent successfully! ✅');
-              form.reset();
-              form.classList.remove('was-validated'); // reset bootstrap styles
-            })
-            .catch(error => {
-              alert('Failed to send message ❌\n' + JSON.stringify(error));
-            });
+      form.addEventListener('submit', event => {  /* on submit... */
+
+        if (!form.checkValidity()) {  /* call built-in form.checkValidity() */
+          /* returns true if all required fields are valid
+          returns false if something is missing/invalid
+          if not valid: */
+          event.preventDefault();  /* stops the form from actually submitting */
+          event.stopPropagation();  /* prevents the event bubbling up further */
         }
 
+        /* fields that are valid get a green border (is-valid)
+        fields that are invalid get a red border (is-invalid)
+        and show .invalid-feedback */
         form.classList.add('was-validated');
+
       }, false);
+
     });
 
   })();
 
+</script>
 
-  AOS.init();
+
+<!-- emailjs -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+
+
+<!-- initialise emailjs -->
+<script type="text/javascript">
+
+  (function(){
+    emailjs.init({
+      publicKey: "y6uXSZjWoH6wQARJAY",
+    });
+  })();
 
 </script>
+
+
+<!-- emailjs submit handler -->
+<script>
+
+  document.getElementById("contact-form").addEventListener("submit", function(event) {
+    event.preventDefault(); // stop page reload
+
+    // only proceed if validation passed
+    if (!this.checkValidity()) {
+      this.classList.add("was-validated");
+      return;
+    }
+
+    emailjs.sendForm("service_gd6joq7", "template_2jl7gh7ID", this)
+      .then(() => {
+        alert("Message sent successfully!");
+        this.reset();
+        this.classList.remove("was-validated");
+      })
+      .catch((error) => {
+        console.error("EmailJS error:", error);
+        alert("Failed to send message. Please try again later.");
+      });
+  });
+
+</script>
+
+
+<!-- animate on scroll -->
+<script>
+  AOS.init();
+</script>
+
 
 </body>
 
