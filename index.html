@@ -457,7 +457,7 @@
 
   (function(){
     emailjs.init({
-      publicKey: "y6uXSZjWoH6wQARJAY",
+      publicKey: "y6uXSZjWoH6wQARJA",
     });
   })();
 
@@ -476,7 +476,7 @@
       return;
     }
 
-    emailjs.sendForm("service_gd6joq7", "template_2jl7gh7ID", this)
+    emailjs.sendForm("service_gd6joq7", "template_2jl7gh7", this)
       .then(() => {
         alert("Message sent successfully!");
         this.reset();
@@ -484,7 +484,7 @@
       })
       .catch((error) => {
         console.error("EmailJS error:", error);
-        alert("Failed to send message. Please try again later.");
+        alert("Failed to send message: " + JSON.stringify(error));
       });
   });
 
